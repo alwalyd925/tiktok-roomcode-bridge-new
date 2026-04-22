@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: tiktok-roblox-roomcode-bridge
+    env: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: API_SECRET
+        sync: false
+      - key: FLAG_COUNT
+        value: "12"
+      - key: LIKE_THRESHOLD
+        value: "20"
